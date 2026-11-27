@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma viagem no tempo?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(5, 8, 25, 0.65), rgba(5, 8, 25, 0.85)),
+        url("ceu-estrelado.jpg") center/cover fixed no-repeat;
+    color: #f5f0ff;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.tela {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    animation: aparecer 1s ease;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #c9b8e8;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 8vw, 58px);
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #f8f2ff;
+}
+
+p {
+    font-size: 14px;
+    line-height: 2;
+    color: #ded8eb;
+}
+
+.linha {
+    width: 65px;
+    height: 1px;
+    background: #bda9dc;
+    margin: 25px auto;
+}
+
+.botao {
+    margin-top: 30px;
+    padding: 13px 28px;
+    border: 1px solid #c6b4e4;
+    border-radius: 30px;
+    background: rgba(180, 155, 220, 0.12);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background: rgba(190, 165, 230, 0.3);
+    transform: scale(1.04);
+}
+
+#texto {
+    min-height: 65px;
+}
+
+.cursor {
+    display: inline-block;
+    animation: piscar 0.8s infinite;
+    color: #d8c3ff;
+}
+
+@keyframes piscar {
+    50% { opacity: 0; }
+}
+
+.pergunta {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 420px;
+    margin: 25px auto;
+}
+
+.opcao {
+    padding: 13px 18px;
+    border: 1px solid rgba(200, 180, 230, 0.4);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    color: #f5f0ff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.opcao:hover {
+    background: rgba(190, 165, 230, 0.2);
+    border-color: #d2bdf3;
+    transform: translateY(-2px);
+}
+
+#feedback {
+    min-height: 25px;
+    font-size: 13px;
+    color: #d7c3f4;
+    margin-top: 15px;
+}
+
+.progresso {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #bca9d8;
+    margin-top: 30px;
+}
+
+/* TEXTO DA PÁGINA FINAL */
+.mensagem-final {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(21px, 4.5vw, 29px);
+    line-height: 1.8;
+    color: #eee5fa;
+    white-space: pre-line;
+    max-width: 570px;
+    margin: 0 auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1: INTRODUÇÃO -->
+<section id="inicio" class="tela ativa">
+
+    <div class="subtitulo">✦ UMA PEQUENA VIAGEM ✦</div>
+
+    <h1>Uma viagem no tempo?</h1>
+
+    <div class="linha"></div>
+
+    <p id="texto"></p><span class="cursor">|</span>
+
+    <button class="botao" onclick="irParaQuiz()">
+        Começar a viagem ♡
+    </button>
+
+    <div class="progresso">UMA LEMBRANÇA DE CADA VEZ ♡</div>
+
+</section>
+
+
+<!-- TELA 2: QUIZ -->
+<section id="quiz" class="tela">
+
+    <div class="subtitulo">✦ RELEMBRANDO ✦</div>
+
+    <h1>Vamos testar sua memória?</h1>
+
+    <div id="numeroPergunta" class="progresso"></div>
+
+    <div id="pergunta" class="pergunta"></div>
+
+    <div id="opcoes" class="opcoes"></div>
+
+    <div id="feedback"></div>
+
+</section>
+
+
+<!-- TELA 3: METADE JÁ FOI -->
+<section id="metade" class="tela">
+
+    <div class="subtitulo">✦ MAIS UM POUQUINHO ✦</div>
+
+    <h1>Metade já foi</h1>
+
+    <div class="linha"></div>
+
+    <p>
+        Bom, alí foi só algumas memórias, que tal ver o presente?
+        sem adiar nada
+    </p>
+
+    <button class="botao" onclick="irParaFinal()">
+        Ir para a última página ♡
+    </button>
+
+</section>
+
+
+<!-- TELA 4: SURPRESA FINAL -->
+<section id="final" class="tela">
+
+    <div class="subtitulo">✦ PARA VOCÊ ✦</div>
+
+    <h1>Um pequeno lembrete</h1>
+
+    <div class="linha"></div>
+
+    <div class="mensagem-final">
+No fim, é algo meio básico, só com a intenção de lembrar algumas coisas.
+
+Já que não está muito bem, um presente não faz mal, mas, se estiver bem, estarei aqui também.
+
+No fim, sou um mero lírio nesse jardim, que foca em você quando está aqui.
+
+Talvez seja confuso o que digo, mas é claro o que sinto.
+
+Isso é uma leve escrita para alguém meio chateada, mas que saiba que, sempre que achar preciso, estarei aqui por ti. ♡
+    </div>
+
+</section>
+
+
+<script>
+
+// TEXTO DA INTRODUÇÃO
+const textoIntroducao =
+"Olá olá, que tal uma voltinha no passado antes de tudo? Sei que lembra de muita coisa... Antes que você entenda tudo, por que não lembrarmos aos poucos?";
+
+let indiceTexto = 0;
+
+function escreverTexto() {
+
+    if (indiceTexto < textoIntroducao.length) {
+
+        document.getElementById("texto").textContent +=
+            textoIntroducao.charAt(indiceTexto);
+
+        indiceTexto++;
+
+        setTimeout(escreverTexto, 65);
+    }
+}
+
+setTimeout(escreverTexto, 1200);
+
+
+// TROCA DE TELAS
+function trocarTela(id) {
+
+    document.querySelectorAll(".tela").forEach(tela => {
+        tela.classList.remove("ativa");
+    });
+
+    document.getElementById(id).classList.add("ativa");
+}
+
+function irParaQuiz() {
+    trocarTela("quiz");
+    mostrarPergunta();
+}
+
+function irParaMetade() {
+    trocarTela("metade");
+}
+
+function irParaFinal() {
+    trocarTela("final");
+}
+
+
+// PERGUNTAS DO QUIZ
+const perguntas = [
+
+    {
+        pergunta: "Onde foi nossa primeira interação?",
+        opcoes: [
+            "A) Rádio",
+            "B) Corredor",
+            "C) Monitoria",
+            "D) Quadra"
+        ],
+        correta: [0]
+    },
+
+    {
+        pergunta: "Onde mais passamos tempo?",
+        opcoes: [
+            "A) Do lado da biblioteca",
+            "B) Na sua sala",
+            "C) Rádio",
+            "D) Quadra"
+        ],
+        correta: [0]
+    },
+
+    {
+        pergunta: "Qual memória nn tira da cabeça?",
+        opcoes: [
+            "A) Empilhada nas cadeiras",
+            "B) Nas monitorias",
+            "C) O poema"
+        ],
+        correta: [0, 1, 2]
+    },
+
+    {
+        pergunta: "Quais coisas já me forçou a fazer?",
+        opcoes: [
+            "A) Amarrar meu cabelo",
+            "B) Desenhar",
+            "C) Ver filme",
+            "D) Todas acima"
+        ],
+        correta: [3]
+    },
+
+    {
+        pergunta: "Quer continuar?",
+        opcoes: [
+            "A) Sim",
+            "B) Não"
+        ],
+        correta: [0]
+    }
+
+];
+
+let perguntaAtual = 0;
+
+
+// MOSTRAR PERGUNTA
+function mostrarPergunta() {
+
+    const dados = perguntas[perguntaAtual];
+
+    document.getElementById("numeroPergunta").textContent =
+        `PERGUNTA ${perguntaAtual + 1} DE ${perguntas.length}`;
+
+    document.getElementById("pergunta").textContent =
+        dados.pergunta;
+
+    document.getElementById("feedback").textContent = "";
+
+    const areaOpcoes = document.getElementById("opcoes");
+
+    areaOpcoes.innerHTML = "";
+
+    dados.opcoes.forEach((opcao, indice) => {
+
+        const botao = document.createElement("button");
+
+        botao.className = "opcao";
+        botao.textContent = opcao;
+
+        botao.onclick = () => verificarResposta(indice);
+
+        areaOpcoes.appendChild(botao);
+
+    });
+}
+
+
+// VERIFICAR RESPOSTA
+function verificarResposta(indice) {
+
+    const dados = perguntas[perguntaAtual];
+
+    if (dados.correta.includes(indice)) {
+
+        if (perguntaAtual === 4) {
+
+            document.getElementById("feedback").textContent =
+                "Então vamos lá... ♡";
+
+            setTimeout(irParaMetade, 900);
+
+            return;
+        }
+
+        document.getElementById("feedback").textContent =
+            "Acertou! Vamos para a próxima ♡";
+
+        perguntaAtual++;
+
+        setTimeout(mostrarPergunta, 900);
+
+    } else {
+
+        document.getElementById("feedback").textContent =
+            "Hmm... tenta de novo, vai! KKKK";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
